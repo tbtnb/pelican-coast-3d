@@ -1,0 +1,11 @@
+import fs from 'node:fs';
+import {build} from 'esbuild';
+const bundled=await build({entryPoints:['main.js'],bundle:true,metafile:true,format:'iife',write:false,loader:{'.png':'dataurl'},minify:true,target:['es2020'],legalComments:'none'});
+const images=Object.keys(bundled.metafile.inputs).filter(n=>/\.(jpg|png|webp|hdr|gif|exr|avif|svg)$/i.test(n));
+if(images.length!==1||images[0]!=='bird.png')throw Error('Unexpected input '+images);
+console.log('Embedded image inputs:',images);
+const license=fs.readFileSync('../node_modules/three/LICENSE','utf8');
+const notes=fs.existsSync('./art-notes.txt')?fs.readFileSync('./art-notes.txt','utf8'):'';
+const contents=fs.readFileSync('./shell.html','utf8').replace('<!--SCRIPT-->',()=>'<script>'+bundled.outputFiles[0].text.replace(/<\/script/gi,'<\\/script')+'</script>').replace('<!--NOTES-->',()=>'<!--\n'+license+'\n'+notes+'\n-->');
+fs.writeFileSync('../index.html',contents);
+console.log(contents.length);

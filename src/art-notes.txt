@@ -1,0 +1,2 @@
+World: procedural Three.js sky, clouds, sunlight, wave mesh, cliffs, shore foam, flying gulls, asphalt and wind-blown grass.
+The only embedded bitmap is mapped to the pelican model as an albedo and feather reference.
